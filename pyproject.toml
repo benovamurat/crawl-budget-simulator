@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawl-budget-simulator"
+version = "0.1.0"
+description = "Crawl-budget cost-function simulator for large e-commerce catalogs: URL graph generation, PageRank-style crawl allocation, intervention transforms (robots.txt, canonical, faceted-nav rules), and log-replay diagnostics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Murat Ova", email = "murat@productphilosophy.com" },
+]
+keywords = [
+    "seo",
+    "crawl-budget",
+    "technical-seo",
+    "ecommerce",
+    "faceted-navigation",
+    "googlebot",
+    "log-analysis",
+    "pagerank",
+    "simulation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "networkx>=3.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://productphilosophy.com"
+Blog = "https://productphilosophy.com/articles/crawl-budget-modeling-large-ecommerce"
+Repository = "https://github.com/benovamurat/crawl-budget-simulator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::FutureWarning",
+    "ignore::DeprecationWarning",
+]
